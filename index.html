@@ -1020,7 +1020,11 @@
         <h2 class="section-title">شارك الصفحة</h2>
       </div>
       <div class="card">
-        <p style="margin:0 0 12px;color:var(--muted);font-size:0.94rem;">الدالّ على الخير كفاعله — شارك الصفحة لتعمّ الفائدة ويجري الأجر لهما.</p>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:0.94rem;">الدالّ على الخير كفاعله — شارك الصفحة لتعمّ الفائدة ويجري الأجر لهما.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:9px 12px;margin-bottom:12px;direction:ltr;">
+          <a href="https://cq997.github.io/sadaqah-faleh-nouf/" target="_blank" rel="noopener noreferrer" style="color:var(--teal);font-size:0.86rem;font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">https://cq997.github.io/sadaqah-faleh-nouf/</a>
+          <button class="btn-pill btn-outline" id="copyAppLinkBtn" style="padding:4px 12px;font-size:0.8rem;flex-shrink:0;direction:rtl;">نسخ الرابط</button>
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-pill btn-primary" id="shareAsImgBtn">شارك كصورة</button>
           <button class="btn-pill btn-outline" id="shareNativeBtn">مشاركة</button>
@@ -2281,7 +2285,8 @@
     }
 
     // ---------- SHARE ----------
-    const SHARE_MSG = 'مكتبة فالح محمد بن خاطر وزوجته نوف محمد الشهراني — رحمهما الله جميعاً. صدقة جارية تضم القرآن الكريم وأوقات الصلاة والأذكار والمسبحة والأدعية.';
+    const APP_URL = 'https://cq997.github.io/sadaqah-faleh-nouf/';
+    const SHARE_MSG = `مكتبة فالح محمد بن خاطر وزوجته نوف محمد الشهراني — رحمهما الله جميعاً. صدقة جارية تضم القرآن الكريم وأوقات الصلاة والأذكار والمسبحة والأدعية.\n${APP_URL}`;
     function copyText(txt) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => showToast('تم النسخ بنجاح')).catch(() => fallbackCopy(txt));
@@ -2294,11 +2299,12 @@
       ta.remove();
     }
     document.getElementById('shareWhatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(SHARE_MSG)}`;
+    document.getElementById('copyAppLinkBtn').addEventListener('click', () => copyText(APP_URL));
     document.getElementById('shareNativeBtn').addEventListener('click', () => {
-      if (navigator.share) navigator.share({ title: 'مكتبة فالح بن خاطر ونوف الشهراني', text: SHARE_MSG }).catch(() => copyText(SHARE_MSG));
+      if (navigator.share) navigator.share({ title: 'مكتبة فالح بن خاطر ونوف الشهراني', text: SHARE_MSG, url: APP_URL }).catch(() => copyText(SHARE_MSG));
       else copyText(SHARE_MSG);
     });
-    document.getElementById('shareFeaturedNewsBtn').addEventListener('click', () => copyText('الأشهر الحُرُم — أربعة أشهر عظّمها الله، وجعل لها حرمةً ومكانة.'));
+    document.getElementById('shareFeaturedNewsBtn').addEventListener('click', () => copyText(`الأشهر الحُرُم — أربعة أشهر عظّمها الله، وجعل لها حرمةً ومكانة.\n${APP_URL}`));
 
     function openShareCard() {
       const canvas = document.getElementById('shareCanvas');
@@ -2348,7 +2354,11 @@
 
       ctx.fillStyle = '#8fd6ca';
       ctx.font = '22px "Noto Naskh Arabic", sans-serif';
-      ctx.fillText('دعوةٌ في ظهر الغيب أعظم ما يُهدى للمؤمن', 360, 810);
+      ctx.fillText('دعوةٌ في ظهر الغيب أعظم ما يُهدى للمؤمن', 360, 795);
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#dce7f3';
+      ctx.font = '18px sans-serif';
+      ctx.fillText('cq997.github.io/sadaqah-faleh-nouf', 360, 835);
 
       document.getElementById('shareImgModal').classList.add('open');
     }
@@ -2362,7 +2372,7 @@
       link.click();
       showToast('تم تحميل البطاقة');
     });
-    document.getElementById('copyDuaaTextBtn').addEventListener('click', () => copyText(DUAAS[0]));
+    document.getElementById('copyDuaaTextBtn').addEventListener('click', () => copyText(`${DUAAS[0]}\n${APP_URL}`));
 
     // ---------- INSTALL TABS ----------
     const INSTALL_TEXT = {
